@@ -37,3 +37,4 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 addopts = "--alluredir=allure-results"
 testpaths = ["tests"]
+pythonpath = ["."]
