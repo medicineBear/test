@@ -22,3 +22,18 @@ def test_sqlalchemy_postgres_roundtrip() -> None:
         url_template="postgresql+psycopg://uvdemo:uvdemo@127.0.0.1:{port}/uvdemo",
     ) as url:
         assert roundtrip_note(url) == "uv-demo"
+
+
+@allure.feature("sqlalchemy", "pymysql")
+def test_sqlalchemy_mysql_roundtrip() -> None:
+    with temporary_database(
+        image="mysql:8.4",
+        environment={
+            "MYSQL_ROOT_PASSWORD": "uvdemo",
+            "MYSQL_DATABASE": "uvdemo",
+            "MYSQL_ROOT_HOST": "%",
+        },
+        container_port=3306,
+        url_template="mysql+pymysql://root:uvdemo@127.0.0.1:{port}/uvdemo",
+    ) as url:
+        assert roundtrip_note(url) == "uv-demo"
