@@ -1,0 +1,33 @@
+[project]
+name = "uv-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "medicine", email = "1147877104@qq.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "allure-pytest>=2.16.2",
+    "lxml>=6.1.3",
+    "numpy>=2.5.5",
+    "openpyxl>=3.1.5",
+    "orjson>=3.13.0",
+    "pandas>=3.1.1",
+    "playwright>=1.65.2",
+    "pyinstaller>=6.22.3",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+uv-demo = "uv_demo:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+addopts = "--alluredir=allure-results"
+testpaths = ["tests"]
