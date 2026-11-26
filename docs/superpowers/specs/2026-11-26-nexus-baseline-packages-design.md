@@ -71,7 +71,7 @@ tests/
   test_packaging.py
 ```
 
-夹具目录在仓库根目录。测试通过 `Path(__file__).resolve().parents[1] / "fixtures"` 定位。`main()` 通过 `Path(__file__).resolve().parents[2] / "fixtures"` 定位（`src/uv_demo/__init__.py` 向上两级是仓库根）。
+夹具目录在仓库根目录。测试文件在 `tests/` 下，通过 `Path(__file__).resolve().parents[1] / "fixtures"` 定位。`main()` 位于 `src/uv_demo/__init__.py`，通过 `Path(__file__).resolve().parents[2] / "fixtures"` 定位：`parents[0]` 是包目录，`parents[1]` 是 `src`，`parents[2]` 是仓库根。
 
 ## 夹具
 
@@ -108,7 +108,7 @@ count: 3
 | `parse.py` | `load_order(path: Path) -> dict` | `lxml` | 返回 `{"id": "1001", "sku": "A1", "qty": 2}`。`id` 与 `sku` 为 `str`，`qty` 为 `int`。 |
 | `parse.py` | `load_json(path: Path) -> dict` | `orjson` | 返回 `{"name": "uv-demo", "count": 3}`。 |
 | `parse.py` | `load_yaml(path: Path) -> dict` | `pyyaml` | 字段与 JSON 夹具相同。 |
-| `analysis.py` | `summarize(values: list[float]) -> dict` | `pandas` 求和，`numpy` 求均值 | `[1, 2, 3, 4]` 得到 `sum == 10` 且 `mean == 2.5`。比较用数值相等，不要求具体的 numpy 标量类型。空列表抛出 `ValueError`。 |
+| `analysis.py` | `summarize(values: list[float]) -> dict` | `pandas` 求和，`numpy` 求均值 | `[1, 2, 3, 4]` 返回 `{"sum": 10, "mean": 2.5}`。比较用数值相等，不要求具体的 numpy 标量类型。空列表抛出 `ValueError`。 |
 | `http_demo.py` | `fetch_local_ok() -> str` | `requests` | 在 `127.0.0.1` 的临时端口上用标准库启动 HTTP 服务，`GET /` 的正文为 `ok`，返回该正文。超时 5 秒。无论成败都在 `finally` 中关闭服务。不访问公网。 |
 | `spreadsheet.py` | `roundtrip_cell(value: str) -> str` | `openpyxl` | 把 `value` 写入临时工作簿的 `A1`，再读回。`finally` 中删除临时文件。 |
 | `browser.py` | `read_local_title(path: Path) -> str` | `playwright` | 以无头 Chromium 打开该 HTML 的 `file://` 地址，返回 `#title` 的文本。默认超时 10 秒。`finally` 中关闭浏览器。 |
