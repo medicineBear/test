@@ -13,6 +13,8 @@ uv run uv-demo
 
 `uv sync` 使用公网 PyPI。`pytest` 把 Allure 原始结果写到 `allure-results/`。
 
+跑 `pytest` 之前，本机 Docker 要已经启动。PostgreSQL 和 MySQL 用例会拉取 `postgres:16-alpine` 和 `mysql:8.4`，镜像来自 Docker Hub，不经过 Nexus。第一次拉取可能比较慢。`uv run uv-demo` 不启动 Docker，输出里会多出 SQLite 读回的值和 FastAPI 返回的 `message`。
+
 ## 可选的 HTML 报告
 
 本机安装了 Allure 命令行时：
@@ -34,6 +36,8 @@ uv sync
 ```
 
 不要使用 `uv sync --frozen` 或 `uv sync --locked`。这两种方式会沿用锁文件里的公网地址，下载不经过 Nexus。Windows 上改写后的 `uv.lock` 不必提交。仓库里保留的是 Mac 对公网 PyPI 的锁定结果。
+
+这次新增的 Python 包会在重新锁定后经过 Nexus。Docker 镜像不会。
 
 ## 在 Windows 上打包 exe
 
