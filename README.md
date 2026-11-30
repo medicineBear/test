@@ -13,6 +13,19 @@ uv run uv-demo
 
 `uv sync` 使用公网 PyPI。`pytest` 把 Allure 原始结果写到 `allure-results/`。
 
+默认的 `uv run pytest` 会跑到这些插件用例：
+
+- `tests/test_pytest_playwright.py`：用 `pytest-playwright` 提供的 `page` 打开 `fixtures/page.html`。
+- `tests/test_rerunfailures.py`：`@pytest.mark.flaky(reruns=1)`，第一次断言失败后重跑并通过。
+- `tests/test_xdist.py`：读取 `worker_id`。不加 `-n` 时是 `master`。
+
+也可以单独这样跑：
+
+```bash
+uv run pytest -n auto
+uv run pytest --reruns 1
+```
+
 跑 `pytest` 之前，本机 Docker 要已经启动。PostgreSQL 和 MySQL 用例会拉取 `postgres:16-alpine` 和 `mysql:8.4`，镜像来自 Docker Hub，不经过 Nexus。第一次拉取可能比较慢。`uv run uv-demo` 不启动 Docker，输出里会多出 SQLite 读回的值和 FastAPI 返回的 `message`。
 
 ## 可选的 HTML 报告
